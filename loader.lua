@@ -1,315 +1,153 @@
--- scripts.dev universal loader
-local URL = "https://raw.githubusercontent.com/akiradv/scriptsroblox/main/scripts.json"
-local ID = game.PlaceId
-local UNIVERSE_ID = game.GameId
-local RequestURL = URL .. "?t=" .. tostring(tick())
-
-local RawHttpGet = game.HttpGet
-
-local function Fetch(url)
-    if RawHttpGet then
-        local ok, res = pcall(RawHttpGet, game, url)
-        if ok and type(res) == "string" and #res > 0 then
-            return res
-        end
-    end
-    local ok2, res2 = pcall(function() return game:HttpGet(url) end)
-    if ok2 and type(res2) == "string" and #res2 > 0 then
-        return res2
-    end
-    return nil
+local _a="https://raw.githubusercontent.com/se86b/scriptroblox/main/scripts.json"
+local _b=game.PlaceId
+local _c=game.GameId
+local _d=_a.."?t="..tostring(tick())
+local _e=game.HttpGet
+local function _f(u)
+ if _e then local ok,r=pcall(_e,game,u) if ok and type(r)=="string" and #r>0 then return r end end
+ local ok,r=pcall(function() return game:HttpGet(u) end)
+ if ok and type(r)=="string" and #r>0 then return r end
+ return nil
 end
-
-local raw = Fetch(RequestURL)
-if not raw or #raw == 0 then
-    warn("loader: failed to fetch scripts.json")
-    return
+local _g=_f(_d)
+if not _g or #_g==0 then warn("loader: failed to fetch scripts.json") return end
+local _h=nil
+pcall(function() local d=game:GetService("HttpService"):JSONDecode(_g) _h=d.scripts or {} end)
+if not _h then warn("loader: invalid scripts.json") return end
+local _i={} local _j={}
+for _,s in ipairs(_h) do
+ if s.available and s.loadstring then
+  if s.placeIds then for _,p in ipairs(s.placeIds) do _i["place_"..tostring(p)]=s end end
+  if s.placeId then _i["place_"..tostring(s.placeId)]=s end
+  if s.universeId then _i["universe_"..tostring(s.universeId)]=s end
+  table.insert(_j,s)
+ end
 end
-
-local scripts = nil
-pcall(function()
-    local data = game:GetService("HttpService"):JSONDecode(raw)
-    scripts = data.scripts or {}
+local _k=_i["place_"..tostring(_b)]
+if not _k and _c and _c>0 then _k=_i["universe_"..tostring(_c)] end
+if not _k and _c and _c>0 then
+ local r=_f("https://games.roblox.com/v1/games?universeIds="..tostring(_c))
+ if r then
+  local ok,d=pcall(function() return game:GetService("HttpService"):JSONDecode(r) end)
+  if ok and d and d.data and d.data[1] and d.data[1].rootPlaceId then _k=_i["place_"..tostring(d.data[1].rootPlaceId)] end
+ end
+end
+if _k then
+ local u=_k.loadstring:match("https?://[^'\"]+")
+ local c=_f(u.."?t="..tostring(tick()))
+ if c and #c>0 then
+  local fn,e=loadstring(c)
+  if fn then fn() else warn("loader: failed to compile ".._k.name.." - "..tostring(e)) end
+ else warn("loader: failed to download ".._k.name) end
+ return
+end
+local _l=game:GetService("CoreGui")
+local _m=game:GetService("TweenService")
+local _n=game:GetService("UserInputService")
+for _,c in ipairs(_l:GetChildren()) do if c.Name=="loader_unsupported" then c:Destroy() end end
+local _o=Instance.new("ScreenGui",_l)
+_o.Name="loader_unsupported" _o.ResetOnSpawn=false _o.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+_o.DisplayOrder=999 _o.IgnoreGuiInset=true
+local _p=Instance.new("Frame",_o)
+_p.Size=UDim2.fromScale(1,1) _p.BackgroundColor3=Color3.fromRGB(0,0,0)
+_p.BackgroundTransparency=.55 _p.BorderSizePixel=0
+local _q=Instance.new("Frame",_o)
+_q.Size=UDim2.fromOffset(280,0) _q.AutomaticSize=Enum.AutomaticSize.Y
+_q.AnchorPoint=Vector2.new(.5,.5) _q.Position=UDim2.fromScale(.5,.5)
+_q.BackgroundColor3=Color3.fromRGB(245,250,255) _q.BorderSizePixel=0
+local _r=Instance.new("UIStroke",_q)
+_r.Color=Color3.fromRGB(30,144,255) _r.Thickness=1.5
+local _s=Instance.new("UICorner",_q) _s.CornerRadius=UDim.new(0,6)
+local _t=Instance.new("UIPadding",_q)
+_t.PaddingLeft=UDim.new(0,14) _t.PaddingRight=UDim.new(0,14)
+_t.PaddingTop=UDim.new(0,12) _t.PaddingBottom=UDim.new(0,12)
+local _u=Instance.new("UIListLayout",_q)
+_u.Padding=UDim.new(0,7) _u.SortOrder=Enum.SortOrder.LayoutOrder
+local _v=Instance.new("TextLabel",_q)
+_v.LayoutOrder=1 _v.Size=UDim2.fromOffset(0,15) _v.AutomaticSize=Enum.AutomaticSize.X
+_v.BackgroundTransparency=1 _v.Text="game not supported" _v.Font=Enum.Font.GothamMedium
+_v.TextSize=11 _v.TextColor3=Color3.fromRGB(20,90,160)
+_v.TextXAlignment=Enum.TextXAlignment.Left
+local _w=Instance.new("TextLabel",_q)
+_w.LayoutOrder=2 _w.Size=UDim2.new(1,0,0,12) _w.BackgroundTransparency=1
+_w.Text="this place isn't on our supported list yet." _w.Font=Enum.Font.Gotham
+_w.TextSize=9 _w.TextColor3=Color3.fromRGB(100,120,140)
+_w.TextXAlignment=Enum.TextXAlignment.Left
+local _x=Instance.new("Frame",_q)
+_x.LayoutOrder=3 _x.Size=UDim2.new(1,0,0,22)
+_x.BackgroundColor3=Color3.fromRGB(225,240,255) _x.BorderSizePixel=0
+local _y=Instance.new("UICorner",_x) _y.CornerRadius=UDim.new(0,4)
+local _z=Instance.new("TextLabel",_x)
+_z.Size=UDim2.fromScale(1,1) _z.BackgroundTransparency=1
+_z.Text="placeId: "..tostring(_b) _z.Font=Enum.Font.Code
+_z.TextSize=9 _z.TextColor3=Color3.fromRGB(30,100,170)
+_z.TextXAlignment=Enum.TextXAlignment.Center
+local _A=Instance.new("Frame",_q)
+_A.LayoutOrder=4 _A.Size=UDim2.new(1,0,0,1)
+_A.BackgroundColor3=Color3.fromRGB(200,220,240) _A.BorderSizePixel=0
+local _B=Instance.new("TextLabel",_q)
+_B.LayoutOrder=5 _B.Size=UDim2.fromOffset(0,10) _B.AutomaticSize=Enum.AutomaticSize.X
+_B.BackgroundTransparency=1 _B.Text="supported" _B.Font=Enum.Font.GothamMedium
+_B.TextSize=9 _B.TextColor3=Color3.fromRGB(90,110,130)
+_B.TextXAlignment=Enum.TextXAlignment.Left
+local _C=Instance.new("Frame",_q)
+_C.LayoutOrder=6 _C.Size=UDim2.new(1,0,0,0) _C.AutomaticSize=Enum.AutomaticSize.Y
+_C.BackgroundTransparency=1
+local _D=Instance.new("UIListLayout",_C)
+_D.Padding=UDim.new(0,4)
+local _E=0
+for _,s in ipairs(_j) do
+ _E=_E+1
+ local _F=Instance.new("Frame",_C)
+ _F.Size=UDim2.new(1,0,0,14) _F.BackgroundTransparency=1
+ local _G=Instance.new("Frame",_F)
+ _G.Size=UDim2.fromOffset(3,3) _G.AnchorPoint=Vector2.new(0,.5)
+ _G.Position=UDim2.new(0,1,.5,0) _G.BackgroundColor3=Color3.fromRGB(30,144,255)
+ _G.BorderSizePixel=0
+ local _H=Instance.new("UICorner",_G) _H.CornerRadius=UDim.new(1,0)
+ local _I=Instance.new("TextLabel",_F)
+ _I.Size=UDim2.new(1,-70,1,0) _I.Position=UDim2.fromOffset(10,0)
+ _I.BackgroundTransparency=1 _I.Text=s.name _I.Font=Enum.Font.Gotham
+ _I.TextSize=9 _I.TextColor3=Color3.fromRGB(40,60,80)
+ _I.TextXAlignment=Enum.TextXAlignment.Left _I.TextTruncate=Enum.TextTruncate.AtEnd
+ local _J=Instance.new("TextLabel",_F)
+ _J.Size=UDim2.new(0,60,1,0) _J.Position=UDim2.new(1,-60,0,0)
+ _J.BackgroundTransparency=1 _J.Text=s.game _J.Font=Enum.Font.Gotham
+ _J.TextSize=8 _J.TextColor3=Color3.fromRGB(120,140,160)
+ _J.TextXAlignment=Enum.TextXAlignment.Right _J.TextTruncate=Enum.TextTruncate.AtEnd
+end
+if _E==0 then
+ local _K=Instance.new("TextLabel",_C)
+ _K.Size=UDim2.new(1,0,0,13) _K.BackgroundTransparency=1
+ _K.Text="no scripts available yet" _K.Font=Enum.Font.Gotham
+ _K.TextSize=9 _K.TextColor3=Color3.fromRGB(120,140,160)
+ _K.TextXAlignment=Enum.TextXAlignment.Left
+end
+local _L=Instance.new("Frame",_q)
+_L.LayoutOrder=7 _L.Size=UDim2.new(1,0,0,11) _L.BackgroundTransparency=1
+local _M=Instance.new("TextLabel",_L)
+_M.Size=UDim2.fromScale(1,1) _M.BackgroundTransparency=1
+_M.Text="FurmixHub · auto-close in 6s" _M.Font=Enum.Font.Gotham
+_M.TextSize=8 _M.TextColor3=Color3.fromRGB(130,150,170)
+_M.TextXAlignment=Enum.TextXAlignment.Center
+_q.BackgroundTransparency=1 _r.Transparency=1 _p.BackgroundTransparency=1
+_m:Create(_p,TweenInfo.new(.25),{BackgroundTransparency=.55}):Play()
+_m:Create(_q,TweenInfo.new(.25),{BackgroundTransparency=0}):Play()
+_m:Create(_r,TweenInfo.new(.25),{Transparency=0}):Play()
+_n.InputBegan:Connect(function(i,p)
+ if p then return end
+ if i.KeyCode==Enum.KeyCode.Escape or i.UserInputType==Enum.UserInputType.MouseButton2 then
+  _m:Create(_p,TweenInfo.new(.2),{BackgroundTransparency=1}):Play()
+  _m:Create(_q,TweenInfo.new(.2),{BackgroundTransparency=1}):Play()
+  _m:Create(_r,TweenInfo.new(.2),{Transparency=1}):Play()
+  task.delay(.22,function() _o:Destroy() end)
+ end
 end)
-
-if not scripts then
-    warn("loader: invalid scripts.json")
-    return
-end
-
-local map = {}
-local supportedScripts = {}
-
-for _, s in ipairs(scripts) do
-    if s.available and s.loadstring then
-        if s.placeIds then
-            for _, pid in ipairs(s.placeIds) do
-                map["place_" .. tostring(pid)] = s
-            end
-        end
-        if s.placeId then
-            map["place_" .. tostring(s.placeId)] = s
-        end
-        if s.universeId then
-            map["universe_" .. tostring(s.universeId)] = s
-        end
-        table.insert(supportedScripts, s)
-    end
-end
-
-local match = map["place_" .. tostring(ID)]
-if not match and UNIVERSE_ID and UNIVERSE_ID > 0 then
-    match = map["universe_" .. tostring(UNIVERSE_ID)]
-end
-
-if not match and UNIVERSE_ID and UNIVERSE_ID > 0 then
-    local res = Fetch("https://games.roblox.com/v1/games?universeIds=" .. tostring(UNIVERSE_ID))
-    if res then
-        local okJson, data = pcall(function() 
-            return game:GetService("HttpService"):JSONDecode(res) 
-        end)
-        if okJson and data and data.data and data.data[1] and data.data[1].rootPlaceId then
-            match = map["place_" .. tostring(data.data[1].rootPlaceId)]
-        end
-    end
-end
-
-if match then
-    local url = match.loadstring:match("https?://[^'\"]+")
-    local code = Fetch(url .. "?t=" .. tostring(tick()))
-    
-    if code and #code > 0 then
-        local func, err = loadstring(code)
-        if func then
-            func()
-        else
-            warn("loader: failed to compile script " .. match.name .. " - " .. tostring(err))
-        end
-    else
-        warn("loader: failed to download " .. match.name)
-    end
-    return
-end
-
-local CoreGui = game:GetService("CoreGui")
-local TS = game:GetService("TweenService")
-local UIS = game:GetService("UserInputService")
-
-for _, c in ipairs(CoreGui:GetChildren()) do
-    if c.Name == "loader_unsupported" then c:Destroy() end
-end
-
-local gui = Instance.new("ScreenGui")
-gui.Name = "loader_unsupported"
-gui.ResetOnSpawn = false
-gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-gui.DisplayOrder = 999
-gui.IgnoreGuiInset = true
-gui.Parent = CoreGui
-
-local bg = Instance.new("Frame")
-bg.Size = UDim2.fromScale(1, 1)
-bg.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-bg.BackgroundTransparency = 0.55
-bg.BorderSizePixel = 0
-bg.Parent = gui
-
-local card = Instance.new("Frame")
-card.Size = UDim2.fromOffset(360, 0)
-card.AutomaticSize = Enum.AutomaticSize.Y
-card.AnchorPoint = Vector2.new(0.5, 0.5)
-card.Position = UDim2.fromScale(0.5, 0.5)
-card.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
-card.BorderSizePixel = 0
-card.Parent = gui
-
-local stroke = Instance.new("UIStroke")
-stroke.Color = Color3.fromRGB(40, 40, 40)
-stroke.Thickness = 1
-stroke.Parent = card
-
-local corner = Instance.new("UICorner")
-corner.CornerRadius = UDim.new(0, 6)
-corner.Parent = card
-
-local pad = Instance.new("UIPadding")
-pad.PaddingLeft = UDim.new(0, 20)
-pad.PaddingRight = UDim.new(0, 20)
-pad.PaddingTop = UDim.new(0, 18)
-pad.PaddingBottom = UDim.new(0, 18)
-pad.Parent = card
-
-local layout = Instance.new("UIListLayout")
-layout.Padding = UDim.new(0, 10)
-layout.SortOrder = Enum.SortOrder.LayoutOrder
-layout.Parent = card
-
-local title = Instance.new("TextLabel")
-title.LayoutOrder = 1
-title.Size = UDim2.fromOffset(0, 18)
-title.AutomaticSize = Enum.AutomaticSize.X
-title.BackgroundTransparency = 1
-title.Text = "game not supported"
-title.Font = Enum.Font.GothamMedium
-title.TextSize = 13
-title.TextColor3 = Color3.fromRGB(225, 225, 225)
-title.TextXAlignment = Enum.TextXAlignment.Left
-title.Parent = card
-
-local sub = Instance.new("TextLabel")
-sub.LayoutOrder = 2
-sub.Size = UDim2.new(1, 0, 0, 14)
-sub.BackgroundTransparency = 1
-sub.Text = "this place isn't on our supported list yet."
-sub.Font = Enum.Font.Gotham
-sub.TextSize = 11
-sub.TextColor3 = Color3.fromRGB(130, 130, 130)
-sub.TextXAlignment = Enum.TextXAlignment.Left
-sub.Parent = card
-
-local pidBox = Instance.new("Frame")
-pidBox.LayoutOrder = 3
-pidBox.Size = UDim2.new(1, 0, 0, 28)
-pidBox.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
-pidBox.BorderSizePixel = 0
-pidBox.Parent = card
-
-local pidCorner = Instance.new("UICorner")
-pidCorner.CornerRadius = UDim.new(0, 4)
-pidCorner.Parent = pidBox
-
-local pidText = Instance.new("TextLabel")
-pidText.Size = UDim2.fromScale(1, 1)
-pidText.BackgroundTransparency = 1
-pidText.Text = "placeId: " .. tostring(ID)
-pidText.Font = Enum.Font.Code
-pidText.TextSize = 11
-pidText.TextColor3 = Color3.fromRGB(160, 160, 160)
-pidText.TextXAlignment = Enum.TextXAlignment.Center
-pidText.Parent = pidBox
-
-local div = Instance.new("Frame")
-div.LayoutOrder = 4
-div.Size = UDim2.new(1, 0, 0, 1)
-div.BackgroundColor3 = Color3.fromRGB(36, 36, 36)
-div.BorderSizePixel = 0
-div.Parent = card
-
-local supLabel = Instance.new("TextLabel")
-supLabel.LayoutOrder = 5
-supLabel.Size = UDim2.fromOffset(0, 12)
-supLabel.AutomaticSize = Enum.AutomaticSize.X
-supLabel.BackgroundTransparency = 1
-supLabel.Text = "supported"
-supLabel.Font = Enum.Font.GothamMedium
-supLabel.TextSize = 10
-supLabel.TextColor3 = Color3.fromRGB(100, 100, 100)
-supLabel.TextXAlignment = Enum.TextXAlignment.Left
-supLabel.Parent = card
-
-local list = Instance.new("Frame")
-list.LayoutOrder = 6
-list.Size = UDim2.new(1, 0, 0, 0)
-list.AutomaticSize = Enum.AutomaticSize.Y
-list.BackgroundTransparency = 1
-list.Parent = card
-
-local listLayout = Instance.new("UIListLayout")
-listLayout.Padding = UDim.new(0, 6)
-listLayout.Parent = list
-
-local count = 0
-for _, s in ipairs(supportedScripts) do
-    count = count + 1
-    local item = Instance.new("Frame")
-    item.Size = UDim2.new(1, 0, 0, 18)
-    item.BackgroundTransparency = 1
-    item.Parent = list
-
-    local dot = Instance.new("Frame")
-    dot.Size = UDim2.fromOffset(4, 4)
-    dot.AnchorPoint = Vector2.new(0, 0.5)
-    dot.Position = UDim2.new(0, 2, 0.5, 0)
-    dot.BackgroundColor3 = Color3.fromRGB(90, 90, 90)
-    dot.BorderSizePixel = 0
-    dot.Parent = item
-    local dc = Instance.new("UICorner"); dc.CornerRadius = UDim.new(1, 0); dc.Parent = dot
-
-    local name = Instance.new("TextLabel")
-    name.Size = UDim2.new(1, -80, 1, 0)
-    name.Position = UDim2.fromOffset(14, 0)
-    name.BackgroundTransparency = 1
-    name.Text = s.name
-    name.Font = Enum.Font.Gotham
-    name.TextSize = 11
-    name.TextColor3 = Color3.fromRGB(200, 200, 200)
-    name.TextXAlignment = Enum.TextXAlignment.Left
-    name.TextTruncate = Enum.TextTruncate.AtEnd
-    name.Parent = item
-
-    local gameName = Instance.new("TextLabel")
-    gameName.Size = UDim2.new(0, 70, 1, 0)
-    gameName.Position = UDim2.new(1, -70, 0, 0)
-    gameName.BackgroundTransparency = 1
-    gameName.Text = s.game
-    gameName.Font = Enum.Font.Gotham
-    gameName.TextSize = 10
-    gameName.TextColor3 = Color3.fromRGB(110, 110, 110)
-    gameName.TextXAlignment = Enum.TextXAlignment.Right
-    gameName.TextTruncate = Enum.TextTruncate.AtEnd
-    gameName.Parent = item
-end
-
-if count == 0 then
-    local empty = Instance.new("TextLabel")
-    empty.Size = UDim2.new(1, 0, 0, 16)
-    empty.BackgroundTransparency = 1
-    empty.Text = "no scripts available yet"
-    empty.Font = Enum.Font.Gotham
-    empty.TextSize = 11
-    empty.TextColor3 = Color3.fromRGB(100, 100, 100)
-    empty.TextXAlignment = Enum.TextXAlignment.Left
-    empty.Parent = list
-end
-
-local footer = Instance.new("Frame")
-footer.LayoutOrder = 7
-footer.Size = UDim2.new(1, 0, 0, 14)
-footer.BackgroundTransparency = 1
-footer.Parent = card
-
-local footText = Instance.new("TextLabel")
-footText.Size = UDim2.fromScale(1, 1)
-footText.BackgroundTransparency = 1
-footText.Text = "scripts.dev · auto-close in 6s"
-footText.Font = Enum.Font.Gotham
-footText.TextSize = 10
-footText.TextColor3 = Color3.fromRGB(80, 80, 80)
-footText.TextXAlignment = Enum.TextXAlignment.Center
-footText.Parent = footer
-
-card.BackgroundTransparency = 1
-stroke.Transparency = 1
-bg.BackgroundTransparency = 1
-TS:Create(bg, TweenInfo.new(0.25), { BackgroundTransparency = 0.55 }):Play()
-TS:Create(card, TweenInfo.new(0.25), { BackgroundTransparency = 0 }):Play()
-TS:Create(stroke, TweenInfo.new(0.25), { Transparency = 0 }):Play()
-
-UIS.InputBegan:Connect(function(i, p)
-    if p then return end
-    if i.KeyCode == Enum.KeyCode.Escape or i.UserInputType == Enum.UserInputType.MouseButton2 then
-        TS:Create(bg, TweenInfo.new(0.2), { BackgroundTransparency = 1 }):Play()
-        TS:Create(card, TweenInfo.new(0.2), { BackgroundTransparency = 1 }):Play()
-        TS:Create(stroke, TweenInfo.new(0.2), { Transparency = 1 }):Play()
-        task.delay(0.22, function() gui:Destroy() end)
-    end
-end)
-
-task.delay(6, function()
-    if gui.Parent then
-        TS:Create(bg, TweenInfo.new(0.25), { BackgroundTransparency = 1 }):Play()
-        TS:Create(card, TweenInfo.new(0.25), { BackgroundTransparency = 1 }):Play()
-        TS:Create(stroke, TweenInfo.new(0.25), { Transparency = 1 }):Play()
-        task.delay(0.27, function() if gui.Parent then gui:Destroy() end end)
-    end
+task.delay(6,function()
+ if _o.Parent then
+  _m:Create(_p,TweenInfo.new(.25),{BackgroundTransparency=1}):Play()
+  _m:Create(_q,TweenInfo.new(.25),{BackgroundTransparency=1}):Play()
+  _m:Create(_r,TweenInfo.new(.25),{Transparency=1}):Play()
+  task.delay(.27,function() if _o.Parent then _o:Destroy() end end)
+ end
 end)
