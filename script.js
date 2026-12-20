@@ -1,13 +1,13 @@
-const BOT_DATAURL = "https://raw.githubusercontent.com/akiradv/scriptsroblox/main/scripts.json";
+const BOT_DATAURL = "https://raw.githubusercontent.com/se86b/scriptroblox/main/scripts.json";
 const BOT_LOCALURL = "scripts.json";
-const BOT_CACHE_KEY = "scriptsdev:data:v1";
+const BOT_CACHE_KEY = "furmix:data:v1";
 const BOT_CACHE_TTL = 60 * 60 * 1000;
 
-const BOT_GAMEICONS_KEY = "scriptsdev:gameicons:v5";
+const BOT_GAMEICONS_KEY = "furmix:gameicons:v5";
 const BOT_GAMEICONS_TTL = 6 * 60 * 60 * 1000;
-const BOT_FEEDS_KEY = "scriptsdev:feeds:v1";
+const BOT_FEEDS_KEY = "furmix:feeds:v1";
 const BOT_FEEDS_TTL = 10 * 60 * 1000;
-const BOT_UNIVERSES_KEY = "scriptsdev:universes:v1";
+const BOT_UNIVERSES_KEY = "furmix:universes:v1";
 const BOT_UNIVERSES_TTL = 30 * 24 * 60 * 60 * 1000;
 const BOT_ICON_QS = "&size=256x256&format=Png&isCircular=false";
 
@@ -23,7 +23,7 @@ const BOT_UNIVERSE_FEEDS = [
     "https://apis.roblox.com/universes/v1/places/"
 ];
 
-const BOT_TEAM_KEY = "scriptsdev:team:v2";
+const BOT_TEAM_KEY = "furmix:team:v2";
 const BOT_TEAM_TTL = 60 * 60 * 1000;
 const BOT_TEAM_APIS = [
     "https://discord-lookup.lookupbotdc.workers.dev/search/",
@@ -31,7 +31,7 @@ const BOT_TEAM_APIS = [
 ];
 const BOT_TEAM_CDN = "https://cdn.discordapp.com/avatars/";
 
-const BOT_WIDGET_KEY = "scriptsdev:widget:v1";
+const BOT_WIDGET_KEY = "furmix:widget:v1";
 const BOT_WIDGET_TTL = 10 * 60 * 1000;
 
 let BOT_Scripts = [];
@@ -712,7 +712,7 @@ function setAvatar(slot, url, name) {
 function widgetFallback() {
     return '<a class="widget-fallback" href="https://discord.gg/2ksQSAnnW6" target="_blank" rel="noopener">' +
         '<span class="widget-fallback-label">community</span>' +
-        '<span class="widget-fallback-name">scripts.dev</span>' +
+        '<span class="widget-fallback-name">furmix</span>' +
         '<span class="widget-fallback-meta">join us on discord for support, updates and suggestions.</span>' +
         '<span class="widget-fallback-cta">Join the server</span>' +
         '</a>';
