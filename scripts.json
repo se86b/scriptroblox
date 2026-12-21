@@ -12,7 +12,7 @@
       "lastUpdated": "2026-12-11",
       "available": true,
       "description": "Combat, visuals and quality-of-life suite for Prison Life. Silent aim with distance or crosshair targeting, hitbox expander with team filters, full player and vehicle ESP, automatic weapon sorting, an item giver, and fly/noclip with map teleports.",
-      "loadstring": "loadstring(game:HttpGet('https://se86b.github.io/scriptroblox/scripts/pl.lua'))()",
+      "loadstring": "loadstring(game:HttpGet'https://se86b.github.io/scriptroblox/scripts/pl.lua')()",
       "tags": ["Combat", "ESP", "Movement", "Teleport", "Utility"],
       "features": [
         "Silent Aim (Distance / Crosshair targeting)",
