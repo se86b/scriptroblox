@@ -1,0 +1,71 @@
+/* A soft glass layer over the original blue-and-white identity. */
+body {
+    background: radial-gradient(ellipse at 12% 12%, #e4f3ff 0, transparent 28%),
+                radial-gradient(ellipse at 92% 36%, #f0ebff 0, transparent 28%), #f8fbff;
+}
+body::after {
+    content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+}
+header { overflow: hidden; isolation: isolate; background: linear-gradient(145deg, #eff8ff, #f7f6ff 62%, #e8f8ff); }
+header .container { position: relative; z-index: 1; }
+.hero { padding: 100px 0 90px; }
+.header-title { font-size: clamp(42px, 7vw, 78px); max-width: 13ch; letter-spacing: -.055em; }
+.tagline { letter-spacing: .2em; font-size: 11px; }
+.hero-orb { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(2px); }
+.hero-orb--one { width: 290px; height: 290px; top: -90px; left: 4%; background: radial-gradient(circle at 35% 30%, #fff 0, #b3dcff99 35%, #9a9bff44 72%, transparent 73%); }
+.hero-orb--two { width: 240px; height: 240px; right: 8%; bottom: -100px; background: radial-gradient(circle at 35% 30%, #fff, #b7f3efaa 37%, #9fc5ff55 70%, transparent 72%); }
+.topbar { background: rgba(255,255,255,.7); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); }
+.bento-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 16px; margin-bottom: 80px; align-items: stretch; }
+.bento-grid .loader-section, .bento-grid .discord-section { margin: 0; min-width: 0; }
+.bento-grid .loader-card, .bento-grid .discord-card { height: 100%; }
+.bento-grid .discord-card { grid-template-columns: 1fr; }
+.bento-grid .discord-widget { min-width: 0; }
+.loader-card, .discord-card, .script-card, .team-card, .roadmap-group, .faq-item {
+    background: rgba(255,255,255,.68); border: 1px solid rgba(255,255,255,.95);
+    box-shadow: 0 12px 35px rgba(49,99,152,.09), inset 0 1px 0 rgba(255,255,255,.95);
+    backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+.loader-card, .discord-card { border-radius: 22px; padding: 26px; }
+.loader-code { margin-top: auto; background: rgba(235,245,255,.72); }
+.experience { display: grid; grid-template-columns: minmax(230px, .7fr) minmax(0, 1.3fr); align-items: center; gap: 40px; margin-bottom: 110px; }
+.experience-intro { padding: 18px 0; }
+.experience-eyebrow, .experience-hint, .experience-number { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .13em; color: #47749e; }
+.experience-eyebrow span { color: #4e9dec; }
+.experience-intro h2 { margin: 22px 0 16px; font-size: clamp(34px, 4.8vw, 58px); line-height: 1.03; letter-spacing: -.055em; }
+.experience-intro h2 em { color: #438eda; font-style: normal; }
+.experience-intro p { max-width: 29ch; color: var(--text-dim); font-size: 15px; }
+.experience-hint { display: inline-flex; gap: 12px; align-items: center; margin-top: 42px; }
+.experience-hint span { font-size: 18px; }
+.experience-window { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #a4c5e6 transparent; padding: 8px 0 18px; }
+.experience-window:focus-visible { outline-offset: 4px; }
+.experience-track { display: flex; gap: 16px; width: max-content; }
+.experience-card { width: clamp(260px, 30vw, 340px); min-height: 340px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(255,255,255,.95); border-radius: 24px; box-shadow: inset 0 1px 1px #fff, 0 12px 25px rgba(69,114,156,.1); }
+.experience-card--blue { background: linear-gradient(145deg, rgba(255,255,255,.8), rgba(188,221,255,.78)); }
+.experience-card--lavender { background: linear-gradient(145deg, rgba(255,255,255,.85), rgba(219,207,255,.78)); }
+.experience-card--mint { background: linear-gradient(145deg, rgba(255,255,255,.85), rgba(191,236,228,.8)); }
+.experience-symbol { font-size: 70px; line-height: 1; color: #5598d3; text-shadow: 0 5px 14px #fff; }
+.experience-card h3 { font-size: 28px; line-height: 1.08; letter-spacing: -.04em; margin-bottom: 10px; }
+.experience-card p { color: #4b6987; font-size: 13px; max-width: 26ch; }
+.experience.is-pinned .experience-window { overflow: hidden; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .loader-card, .discord-card, .script-card, .team-card, .experience-card, .loader-copy-btn, .discord-btn, .nav-cta { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, background .3s ease; }
+    .loader-card:hover, .discord-card:hover, .script-card:hover, .team-card:hover, .experience-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(49,99,152,.15), inset 0 1px 0 #fff; }
+    .loader-copy-btn:hover, .discord-btn:hover, .nav-cta:hover { transform: translateY(-2px); }
+}
+@media (max-width: 900px) {
+    .bento-grid { grid-template-columns: 1fr; }
+    .experience { grid-template-columns: 1fr; gap: 18px; }
+    .experience-intro p { max-width: none; }
+    .experience-hint { margin-top: 20px; }
+}
+@media (max-width: 768px) {
+    .hero { padding: 64px 0 60px; }
+    .header-title { max-width: 12ch; }
+    .hero-orb--one { left: auto; right: -130px; }
+    .hero-orb--two { width: 150px; height: 150px; right: 24%; bottom: -80px; }
+    .bento-grid { margin-bottom: 58px; }
+    .experience { margin-bottom: 72px; }
+    .experience-window { margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
+    .experience-card { width: min(76vw, 310px); min-height: 300px; }
+}
