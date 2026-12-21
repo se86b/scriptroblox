@@ -69,3 +69,78 @@ header .container { position: relative; z-index: 1; }
     .experience-window { margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
     .experience-card { width: min(76vw, 310px); min-height: 300px; }
 }
+
+/* Stationary color behind translucent, genuinely backdrop-blurred surfaces. */
+body { background: transparent; }
+body::before {
+    inset: 0;
+    z-index: 0;
+    background-image:
+        radial-gradient(ellipse 46% 48% at 8% 16%, rgba(104, 181, 255, .65), transparent 72%),
+        radial-gradient(ellipse 42% 42% at 91% 28%, rgba(189, 165, 255, .57), transparent 72%),
+        radial-gradient(ellipse 42% 50% at 30% 89%, rgba(113, 219, 211, .50), transparent 72%),
+        linear-gradient(135deg, #f4f9ff 0%, #e6f2ff 48%, #f7f4ff 100%);
+    background-size: auto;
+}
+header, main, footer { position: relative; z-index: 1; }
+header { background: rgba(255,255,255,.13); }
+.hero-orb { display: none; }
+footer { background: rgba(255,255,255,.38); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.topbar, .topbar.is-stuck {
+    background: rgba(245,250,255,.55);
+    border-color: rgba(255,255,255,.65);
+    box-shadow: 0 8px 32px rgba(40,85,137,.08), inset 0 1px 0 rgba(255,255,255,.8);
+    backdrop-filter: blur(24px) saturate(170%); -webkit-backdrop-filter: blur(24px) saturate(170%);
+}
+.loader-card, .discord-card, .script-card, .team-card, .roadmap-group, .faq-item {
+    background: linear-gradient(135deg, rgba(255,255,255,.52), rgba(255,255,255,.23));
+    border-color: rgba(255,255,255,.78);
+    box-shadow: 0 14px 38px rgba(48,85,145,.12), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.18);
+    backdrop-filter: blur(24px) saturate(165%); -webkit-backdrop-filter: blur(24px) saturate(165%);
+}
+.experience-card {
+    backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.95), 0 12px 30px rgba(49,99,152,.12);
+}
+.experience-card--blue { background: linear-gradient(145deg, rgba(255,255,255,.55), rgba(144,200,255,.28)); }
+.experience-card--lavender { background: linear-gradient(145deg, rgba(255,255,255,.55), rgba(194,173,255,.28)); }
+.experience-card--mint { background: linear-gradient(145deg, rgba(255,255,255,.55), rgba(143,224,212,.28)); }
+.loader-code { background: rgba(244,250,255,.42); border-color: rgba(255,255,255,.75); }
+
+/* The mobile navigation stays mounted so it can animate both open and closed. */
+@media (max-width: 768px) {
+    .nav-links {
+        display: flex;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-10px) scale(.98);
+        transform-origin: top center;
+        background: rgba(245,250,255,.82);
+        backdrop-filter: blur(28px) saturate(170%); -webkit-backdrop-filter: blur(28px) saturate(170%);
+        border-color: rgba(255,255,255,.8);
+        transition: opacity .28s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s linear .35s;
+    }
+    .nav-menu-open .nav-links {
+        opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1);
+        transition-delay: 0s;
+    }
+    .nav-links > * { opacity: 0; transform: translateY(-6px); transition: opacity .25s ease, transform .3s ease, background .2s ease; }
+    .nav-menu-open .nav-links > * { opacity: 1; transform: translateY(0); }
+    .nav-menu-open .nav-links > :nth-child(2) { transition-delay: .035s; }
+    .nav-menu-open .nav-links > :nth-child(3) { transition-delay: .07s; }
+    .nav-menu-open .nav-links > :nth-child(4) { transition-delay: .105s; }
+    .nav-menu-open .nav-links > :nth-child(5) { transition-delay: .14s; }
+    .nav-menu-open .nav-links > :nth-child(6) { transition-delay: .175s; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .faq-item[open] .faq-answer { animation: glass-enter .35s ease both; }
+    .script-card, .roadmap-item { animation: glass-enter .55s ease both; }
+    .nav-toggle, .filter-chip, .btn, .faq-question, .footer-links a { transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease; }
+    .nav-toggle:active, .filter-chip:active, .btn:active, .loader-copy-btn:active, .discord-btn:active { transform: scale(.96); }
+    @media (hover: hover) {
+        .filter-chip:hover, .btn:hover, .footer-links a:hover { transform: translateY(-2px); }
+        .faq-item:hover { box-shadow: 0 14px 35px rgba(48,85,145,.17), inset 0 1px 0 white; }
+    }
+}
+@keyframes glass-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
