@@ -60,6 +60,20 @@ if (window.gsap && window.ScrollTrigger) {
         };
     });
 
+    // Reveal the surrounding content gently, without hiding interactive controls.
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
+        document.querySelectorAll('.bento-grid > section, .experience-intro, .faq-item, .team-section, .roadmap-section, footer').forEach(function (element) {
+            gsap.from(element, {
+                y: 24,
+                opacity: 0.65,
+                duration: 0.85,
+                ease: 'power2.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: { trigger: element, start: 'top 92%', once: true }
+            });
+        });
+    });
+
     // Desktop gets a pinned horizontal journey; touch, smaller screens and
     // reduced-motion users retain the native, keyboard-accessible scroller.
     gsap.matchMedia().add('(min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)', function () {
@@ -82,17 +96,6 @@ if (window.gsap && window.ScrollTrigger) {
                 scrub: 1,
                 invalidateOnRefresh: true
             }
-        });
-
-        gsap.to('.hero-orb--one', {
-            y: 100,
-            ease: 'none',
-            scrollTrigger: { trigger: 'header', start: 'top top', end: 'bottom top', scrub: true }
-        });
-        gsap.to('.hero-orb--two', {
-            y: -70,
-            ease: 'none',
-            scrollTrigger: { trigger: 'header', start: 'top top', end: 'bottom top', scrub: true }
         });
 
         return function () { section.classList.remove('is-pinned'); };
