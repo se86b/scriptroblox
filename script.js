@@ -1,6 +1,6 @@
 const BOT_DATAURL = "https://raw.githubusercontent.com/se86b/scriptroblox/main/scripts.json";
 const BOT_LOCALURL = "scripts.json";
-const BOT_CACHE_KEY = "furmix:data:v1";
+const BOT_CACHE_KEY = "furmix:data:v2";
 const BOT_CACHE_TTL = 60 * 60 * 1000;
 
 const BOT_GAMEICONS_KEY = "furmix:gameicons:v5";
@@ -190,12 +190,6 @@ function getStatusClass(working) {
     return working === false ? "status-broken" : "status-stable";
 }
 
-function getGitHubUrl(script) {
-    const match = String(script.loadstring || "").match(/scripts\/([A-Za-z0-9_.-]+\.lua)/);
-    if (match && BOT_Data) return BOT_Data.github + "/blob/main/scripts/" + match[1];
-    return BOT_Data ? BOT_Data.github : "#";
-}
-
 function buildChangelogEntry(line) {
     const raw = String(line || "");
     const match = raw.match(/^\s*(v?\d+(?:\.\d+)*)\s*[:\u2013-]\s*(.+)$/);
@@ -337,9 +331,23 @@ function renderScripts() {
             '</div>' +
             '<div class="card-tags">' + tagsHTML + '</div>' +
             changelogBlock +
-            '<div class="card-actions">' +
-                '<a class="btn" href="' + getGitHubUrl(script) + '" target="_blank" rel="noopener">View on GitHub</a>' +
-            '</div>';
+            '<div class="card-actions"></div>';
+
+        if (script.loadstring) {
+            const actions = card.querySelector('.card-actions');
+            const code = document.createElement('code');
+            code.className = 'script-loadstring';
+            code.textContent = script.loadstring;
+            const copy = document.createElement('button');
+            copy.type = 'button';
+            copy.className = 'btn script-copy-btn';
+            copy.textContent = 'Copy loadstring';
+            copy.addEventListener('click', function () {
+                copyToClipboard(script.loadstring);
+            });
+            actions.appendChild(code);
+            actions.appendChild(copy);
+        }
 
         container.appendChild(card);
 
